@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad — wM-Bus Gateway</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem;
+         font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: #0f172a; background: #ffffff; }
+  @media (prefers-color-scheme: dark) { body { color: #e2e8f0; background: #0b1220; } }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; }
+  .fecha { color: #64748b; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem;
+           border-bottom: 1px solid #cbd5e1; }
+  @media (prefers-color-scheme: dark) { th, td { border-color: #334155; } }
+  th { font-weight: 600; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+
+<h1>Política de privacidad de wM-Bus Gateway</h1>
+<p class="fecha">Última actualización: 29 de agosto de 2026</p>
+
+<p>wM-Bus Gateway es una herramienta de trabajo para operarios de lectura de contadores.
+Lee los telegramas que emiten los contadores de agua por radio, mediante un receptor USB
+conectado al móvil, y los envía a la plataforma de gestión de su organización.</p>
+
+<p>La aplicación no es de uso público: para entrar hace falta una cuenta en esa
+plataforma, creada por la organización que contrata el servicio.</p>
+
+<h2>Qué datos se tratan</h2>
+
+<table>
+  <tr><th>Dato</th><th>Para qué</th><th>Dónde acaba</th></tr>
+  <tr>
+    <td>Usuario y contraseña</td>
+    <td>Iniciar sesión en la plataforma</td>
+    <td>Se envían cifrados al servidor de la plataforma. <strong>La contraseña no se
+    guarda en el dispositivo</strong>: se usa en el momento de entrar y se descarta.</td>
+  </tr>
+  <tr>
+    <td>Identificador de sesión, nombre de usuario y rol</td>
+    <td>Mantener la sesión abierta entre usos</td>
+    <td>Solo en el dispositivo, cifrados. Se borran al cerrar sesión o al desinstalar.</td>
+  </tr>
+  <tr>
+    <td>Ubicación aproximada y precisa</td>
+    <td>Situar al operario en el mapa de la ronda, para saber qué contadores tiene cerca</td>
+    <td>Se envía a la plataforma mientras se usa el mapa. <strong>Solo con la aplicación
+    abierta</strong>: no se recoge ubicación en segundo plano ni con la pantalla apagada.</td>
+  </tr>
+  <tr>
+    <td>Credenciales del servidor de mensajería (MQTT)</td>
+    <td>Enviar las lecturas a la plataforma</td>
+    <td>Las entrega la propia plataforma, o se introducen a mano. Solo en el dispositivo,
+    cifradas.</td>
+  </tr>
+  <tr>
+    <td>Lecturas de contadores</td>
+    <td>Registrar la ronda</td>
+    <td>Identificador del contador, fabricante, tipo, potencia de señal, marca de tiempo y
+    el mensaje de radio en crudo. Se publican en el servidor de la organización. Son datos
+    del contador, no de quien lo lee.</td>
+  </tr>
+</table>
+
+<h2>Qué NO hace la aplicación</h2>
+<ul>
+  <li>No muestra publicidad.</li>
+  <li>No incorpora analítica ni herramientas de seguimiento de terceros.</li>
+  <li>No comparte ningún dato con terceros. Todo va a la plataforma de la organización.</li>
+  <li>No vende datos personales.</li>
+  <li>No accede a contactos, cámara, micrófono, agenda ni archivos personales.</li>
+  <li>No recoge ubicación en segundo plano.</li>
+</ul>
+
+<h2>Permisos y por qué</h2>
+<ul>
+  <li><strong>Ubicación</strong> — para situar al operario en el mapa de la ronda. Se puede
+  denegar: el resto de la aplicación sigue funcionando y solo se pierde la posición en el
+  mapa.</li>
+  <li><strong>Notificaciones</strong> — para mostrar el aviso permanente mientras la captura
+  está activa, con el número de lecturas recibidas y enviadas.</li>
+  <li><strong>Servicio en primer plano (dispositivo conectado)</strong> — para seguir leyendo
+  del receptor USB mientras el operario camina con la pantalla apagada.</li>
+  <li><strong>Acceso USB</strong> — para hablar con el receptor de radio. Solo se activa
+  cuando se conecta y el sistema pide permiso.</li>
+</ul>
+
+<h2>Cómo se protegen</h2>
+<p>Todo lo que se guarda en el dispositivo va cifrado con el almacén de claves de Android,
+que ata las claves al hardware del móvil. Las comunicaciones van siempre por conexión
+cifrada; el tráfico sin cifrar está bloqueado a nivel de sistema. La copia de seguridad
+automática de Android está desactivada, de modo que los datos de la aplicación no salen del
+dispositivo por esa vía.</p>
+
+<h2>Cuánto se conservan y cómo se borran</h2>
+<p>En el dispositivo, los datos de sesión duran hasta que se cierra sesión o se desinstala la
+aplicación; las lecturas captadas se guardan solo en memoria y desaparecen al cerrar.</p>
+<p>Las lecturas ya enviadas y las cuentas de usuario las custodia la organización que opera
+la plataforma, según su propia política de conservación. Para pedir acceso, corrección o
+borrado de tus datos, escribe a la dirección de contacto de abajo o al responsable de tu
+organización.</p>
+
+<h2>Menores</h2>
+<p>La aplicación es una herramienta profesional y no está dirigida a menores de 16 años.</p>
+
+<h2>Cambios</h2>
+<p>Si esta política cambia, se actualizará esta página y la fecha del encabezado.</p>
+
+<h2>Contacto</h2>
+<p>
+  Responsable: Jaime Duardo<br>
+  Correo de contacto: <a href="mailto:info@anukys.com">info@anukys.com</a>
+</p>
+
+</body>
+</html>
